@@ -3,6 +3,10 @@ const express = require('express');
 const db = require('./db');
 
 const app = express();
+app.disable('x-powered-by');
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
 
 app.use(express.json());
 app.use(express.static('public'));
